@@ -1,14 +1,14 @@
 name: GH-Pages Build and Main Deploy
 
 on:
-  workflow_call:
+  workflow_call: null
 
 jobs:
   build:
     name: Build and Main Deploy
     concurrency:
       group: gh-pages
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     container:
       image: debian:trixie
     permissions:
@@ -124,7 +124,8 @@ jobs:
 
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
-        if: ${{ github.ref == 'refs/heads/main' || github.event_name == 'pull_request' }}
+        if: ${{ github.ref == 'refs/heads/main' || github.event_name == 
+          'pull_request' }}
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public.new

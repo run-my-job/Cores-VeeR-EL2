@@ -1,11 +1,11 @@
 name: Verible linter
 
 on:
-  pull_request_target:
+  pull_request_target: null
 
 jobs:
   lint-review:
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     permissions:
       checks: write
       contents: read

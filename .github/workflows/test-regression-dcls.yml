@@ -1,7 +1,7 @@
 name: Regression tests DCLS
 
 on:
-  workflow_call:
+  workflow_call: null
 
 defaults:
   run:
@@ -10,15 +10,14 @@ defaults:
 jobs:
   regression-tests:
     name: Regression tests
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     container: ghcr.io/antmicro/cores-veer-el2:20250411084921
     strategy:
       matrix:
         bus: ["axi", "ahb"]
         # run some subset of regression tests on DCLS configutation
-        test: ["hello_world", "hello_world_dccm", "dhry", "ecc",
-               "csr_misa", "csr_access", "csr_mstatus", "csr_mseccfg", "perf_counters",
-               "icache", "bitmanip"]
+        test: ["hello_world", "hello_world_dccm", "dhry", "ecc", "csr_misa", "csr_access",
+          "csr_mstatus", "csr_mseccfg", "perf_counters", "icache", "bitmanip"]
         coverage: ["branch"]
         priv: ["0", "1"]
         tb_extra_args: ["--test-halt"]
@@ -88,15 +87,14 @@ jobs:
 
   custom-regression-tests:
     name: Custom regression tests
-    runs-on: [ self-hosted, Linux, X64, gcp-custom-runners ]
+    runs-on: puzl-ubuntu-latest
     container: centos:8
     strategy:
       matrix:
         bus: ["axi", "ahb"]
         # run some subset of regression tests on DCLS configutation
-        test: ["hello_world", "hello_world_dccm", "dhry", "ecc",
-               "csr_misa", "csr_access", "csr_mstatus", "csr_mseccfg", "perf_counters",
-               "icache", "bitmanip"]
+        test: ["hello_world", "hello_world_dccm", "dhry", "ecc", "csr_misa", "csr_access",
+          "csr_mstatus", "csr_mseccfg", "perf_counters", "icache", "bitmanip"]
         priv: ["0", "1"]
         exclude:
           # These tests require user mode
@@ -122,7 +120,8 @@ jobs:
           submodules: recursive
 
       - name: Set secrets version
-        run: echo "SECRETS_VERSION=`cat .github/scripts/secrets_version`" >> $GITHUB_ENV
+        run: echo "SECRETS_VERSION=`cat .github/scripts/secrets_version`" >> 
+          $GITHUB_ENV
 
       - name: Run tests
         run: _secret_combined_${{ env.SECRETS_VERSION }}

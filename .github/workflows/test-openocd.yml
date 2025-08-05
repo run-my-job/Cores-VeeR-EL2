@@ -1,7 +1,7 @@
 name: Test-OpenOCD
 
 on:
-  workflow_call:
+  workflow_call: null
 
 defaults:
   run:
@@ -10,7 +10,7 @@ defaults:
 jobs:
   tests:
     name: Run OpenOCD tests
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     container: ghcr.io/antmicro/cores-veer-el2:20250411084921
     strategy:
       fail-fast: false
@@ -107,7 +107,7 @@ jobs:
 
   custom-openocd-tests:
     name: Run Custom OpenOCD tests
-    runs-on: [ self-hosted, Linux, X64, gcp-custom-runners ]
+    runs-on: puzl-ubuntu-latest
     container: centos:8
     strategy:
       fail-fast: false
@@ -122,7 +122,8 @@ jobs:
           submodules: recursive
 
       - name: Set secrets version
-        run: echo "SECRETS_VERSION=`cat .github/scripts/secrets_version`" >> $GITHUB_ENV
+        run: echo "SECRETS_VERSION=`cat .github/scripts/secrets_version`" >> 
+          $GITHUB_ENV
 
       - name: Run tests
         run: _secret_combined_${{ env.SECRETS_VERSION }}

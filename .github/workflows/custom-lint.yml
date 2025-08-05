@@ -1,15 +1,11 @@
 name: Custom lint
 
-on:
-  push:
-    branches:
-      - main
-  pull_request:
+on: push
 
 jobs:
   run-lint:
     name: Run lint
-    runs-on: [ self-hosted, Linux, X64, gcp-custom-runners ]
+    runs-on: puzl-ubuntu-latest
     container: centos:8
     env:
       GHA_EXTERNAL_DISK: additional-tools-all
@@ -20,7 +16,8 @@ jobs:
           submodules: recursive
 
       - name: Set secrets version
-        run: echo "SECRETS_VERSION=`cat .github/scripts/secrets_version`" >> $GITHUB_ENV
+        run: echo "SECRETS_VERSION=`cat .github/scripts/secrets_version`" >> 
+          $GITHUB_ENV
 
       - name: Run lint
         run: _secret_combined_${{ env.SECRETS_VERSION }}

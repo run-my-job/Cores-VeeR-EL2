@@ -1,7 +1,7 @@
 name: VeeR-EL2 verification
 
 on:
-  workflow_call:
+  workflow_call: null
 
 defaults:
   run:
@@ -10,7 +10,7 @@ defaults:
 jobs:
   tests:
     name: Verification tests
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     container: ghcr.io/antmicro/cores-veer-el2:20250411084921
     strategy:
       matrix:
@@ -102,19 +102,21 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: verification_dashboard_${{ env.FULL_NAME }}_${{ matrix.coverage }}
+          name: verification_dashboard_${{ env.FULL_NAME }}_${{ matrix.coverage 
+            }}
           path: webpage_*
 
       - name: Upload coverage artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: verification_tests_coverage_data_${{ env.FULL_NAME }}_${{ matrix.coverage }}
+          name: verification_tests_coverage_data_${{ env.FULL_NAME }}_${{ 
+            matrix.coverage }}
           path: results/*.info
 
   custom-verification-tests:
     name: Custom verification tests
-    runs-on: [ self-hosted, Linux, X64, gcp-custom-runners ]
+    runs-on: puzl-ubuntu-latest
     container: centos:8
     strategy:
       matrix:
@@ -129,7 +131,8 @@ jobs:
           submodules: recursive
 
       - name: Set secrets version
-        run: echo "SECRETS_VERSION=`cat .github/scripts/secrets_version`" >> $GITHUB_ENV
+        run: echo "SECRETS_VERSION=`cat .github/scripts/secrets_version`" >> 
+          $GITHUB_ENV
 
       - name: Run tests
         run: _secret_combined_${{ env.SECRETS_VERSION }}

@@ -1,12 +1,12 @@
 name: Documentation build
 
 on:
-  workflow_call:
+  workflow_call: null
 
 jobs:
   build:
     name: Build
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     env:
       DEBIAN_FRONTEND: "noninteractive"
     steps:

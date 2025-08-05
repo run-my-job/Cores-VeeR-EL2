@@ -1,7 +1,7 @@
 name: Coverage report
 
 on:
-  workflow_call:
+  workflow_call: null
 
 defaults:
   run:
@@ -10,7 +10,7 @@ defaults:
 jobs:
   merge-verilator-reports:
     name: Merge Verilator info data
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     container: ghcr.io/antmicro/cores-veer-el2:20250411084921
     env:
       DEBIAN_FRONTEND: "noninteractive"
@@ -52,7 +52,7 @@ jobs:
 
   custom-coverage-reports:
     name: Custom coverage reports
-    runs-on: [ self-hosted, Linux, X64, gcp-custom-runners ]
+    runs-on: puzl-ubuntu-latest
     container: centos:8
     env:
       GHA_EXTERNAL_DISK: additional-tools
@@ -64,7 +64,8 @@ jobs:
           submodules: recursive
 
       - name: Set secrets version
-        run: echo "SECRETS_VERSION=`cat .github/scripts/secrets_version`" >> $GITHUB_ENV
+        run: echo "SECRETS_VERSION=`cat .github/scripts/secrets_version`" >> 
+          $GITHUB_ENV
 
       - name: Prepare Environment
         run: _secret_combined_${{ env.SECRETS_VERSION }}
@@ -84,7 +85,7 @@ jobs:
 
   both-coverage-reports:
     name: Coverage reports merger
-    runs-on: [ self-hosted, Linux, X64, gcp-custom-runners ]
+    runs-on: puzl-ubuntu-latest
     container: debian:trixie
     needs: [merge-verilator-reports, custom-coverage-reports]
     env:
@@ -98,7 +99,8 @@ jobs:
           submodules: recursive
 
       - name: Set secrets version
-        run: echo "SECRETS_VERSION=`cat .github/scripts/secrets_version`" >> $GITHUB_ENV
+        run: echo "SECRETS_VERSION=`cat .github/scripts/secrets_version`" >> 
+          $GITHUB_ENV
 
       - name: Extract custom coverage
         run: _secret_combined_${{ env.SECRETS_VERSION }}

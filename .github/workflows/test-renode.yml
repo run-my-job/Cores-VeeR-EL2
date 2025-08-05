@@ -1,11 +1,11 @@
 name: Renode tests
 
 on:
-  workflow_call:
+  workflow_call: null
 
 jobs:
   tests:
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     container: ghcr.io/antmicro/cores-veer-el2:20250411084921
     strategy:
       fail-fast: false
